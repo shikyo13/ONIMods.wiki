@@ -9,6 +9,6 @@
 
 **Links**
 
-- [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3450387042)
+- [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3682732647)
 - [Source Code](https://github.com/shikyo13/ONIMods)
 - [Report Issues](https://github.com/shikyo13/ONIMods/issues)
