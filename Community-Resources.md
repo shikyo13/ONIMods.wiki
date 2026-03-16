@@ -51,6 +51,10 @@ Since the 2021 Mergedown update, ONI has built-in mod loading. No external mod l
 - **Mod load order**: Game scans `Documents/Klei/OxygenNotIncluded/mods/local/` and Steam Workshop folders, loads DLLs matching `mod_info.yaml`, calls `OnLoad(Harmony)` on `UserMod2` subclasses
 - **No IL2CPP**: ONI ships standard Mono/.NET assemblies - direct Harmony patching works without extra tooling
 
+## Acknowledgments
+
+This wiki was inspired in part by **[Cairath's ONI Modding Wiki](https://github.com/Cairath/Oxygen-Not-Included-Modding/wiki)**, which was the go-to community resource for years and covered topics like kanim animations, mod structure, and the Mergedown API transition before most other sources existed. If you're getting into ONI modding, their wiki is worth a read too.
+
 ---
 
 ← [[Key API Reference|Key-API-Reference]] | [[Home]] | [[Home]] →
