@@ -1,14 +1,51 @@
-**DuplicantStatusBar API**
+**[[ONI Modding Wiki|Home]]**
 
-- [Home](Home)
-- [API Overview](API-Overview)
-- [Custom Alerts](Custom-Alerts)
-- [Tooltip Hooks](Tooltip-Hooks)
-- [Events](Events)
-- [API Reference](API-Reference)
+---
 
-**Links**
+**ONI Modding Guide**
+- [[Getting Started]]
+- [[Mod Structure]]
+- [[Harmony Patching]]
+- [[Gameplay Tweaks]]
+- [[Creating Buildings]]
+- [[New Content]]
+- [[UI Modding]]
+- [[Mod Configuration]]
+- [[Debugging]]
+- [[Publishing]]
+- [[Gotchas]]
 
-- [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3682732647)
-- [Source Code](https://github.com/shikyo13/ONIMods)
-- [Report Issues](https://github.com/shikyo13/ONIMods/issues)
+**ONI Reference**
+- [[Key API Reference|Key-API-Reference]]
+- [[Community Resources|Community-Resources]]
+
+**Game Data Tables**
+- [[Index|Game-Data-Index]]
+- [[Amounts|Data-Amounts]]
+- [[Elements|Data-Elements]]
+- [[Buildings|Data-Buildings]]
+- [[Skills|Data-Skills]]
+- [[Traits|Data-Traits]]
+- [[Chore Types|Data-Chore-Types]]
+- [[Effects|Data-Effects]]
+- [[Rooms|Data-Rooms]]
+- [[Components|Data-Components]]
+- [[Expressions|Data-Expressions]]
+- [[Accessory Slots|Data-Accessory-Slots]]
+- [[Schedules|Data-Schedules]]
+- [[Diseases|Data-Diseases]]
+- [[Status: Dupe|Data-Status-Items-Dupe]]
+- [[Status: Building|Data-Status-Items-Building]]
+- [[Status: Misc|Data-Status-Items-Misc]]
+- [[PLib Options|Data-PLib-Options]]
+
+---
+
+**Shikyo's Mods**
+
+*DuplicantStatusBar*
+- [[API Overview]]
+- [[Custom Alerts]]
+- [[Tooltip Hooks]]
+- [[Events]]
+- [[API Reference]]
