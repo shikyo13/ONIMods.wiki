@@ -29,7 +29,7 @@ A categorized collection of common pitfalls and their solutions.
 ## Game Lifecycle
 
 - `OnPrefabInit` runs during prefab setup (no world yet); `OnSpawn` runs when placed - don't access `Grid` in `OnPrefabInit`
-- `Db.Initialize()` postfix is the correct hook for adding buildings to tech tree - too early and `Techs` doesn't exist
+- `Db.Initialize()` postfix is the correct hook for adding buildings to tech tree - too early and `Techs` doesn't exist. See [[Buildings|Data-Buildings]] for building-to-tech mappings.
 - Game DLLs change every update - always decompile the latest `Assembly-CSharp.dll`
 
 ## Common Mistakes

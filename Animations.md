@@ -38,7 +38,7 @@ Symbols can carry flags that change how the renderer treats them:
 |-|-|
 | **Bloom** | Applies the glow post-process shader (used for lights, status indicators) |
 | **OnLight** | Symbol only renders when the building is active/powered |
-| **SnapTo** | Marks the symbol as an attachment point for child animations |
+| **SnapTo** | Marks the symbol as an attachment point for child animations. See [[Expressions|Data-Expressions]] for the full face/eye/mouth frame mapping that uses SnapTo. |
 | **Foreground** | Forces the symbol to render in front of adjacent tiles |
 
 These flags are set in the build data and are not easily changed at runtime. Most modders encounter them when replicating vanilla building behavior.

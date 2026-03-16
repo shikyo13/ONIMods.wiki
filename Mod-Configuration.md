@@ -100,6 +100,8 @@ PLib 4.0+ is modular and must be ILMerged into your mod DLL:
 
 ## PLib Options API Reference
 
+See [[PLib Options API|Data-PLib-Options]] for the complete attribute and entry type reference.
+
 Source: `PeterHan.PLib.Options` (PLib by Peter Han, MIT license)
 
 ### Class-Level Attributes

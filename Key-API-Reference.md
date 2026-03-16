@@ -36,7 +36,11 @@ db.Accessories         // Duplicant accessories
 db.Personalities       // Duplicant personalities
 ```
 
+See [[Game Data Index|Game-Data-Index]] for full tables of all these databases.
+
 ## StatusItems
+
+Status items are tracked in `Db.BuildingStatusItems` and `Db.CreatureStatusItems` (see [[Building Status Items|Data-Building-StatusItems]] and [[Creature Status Items|Data-Creature-StatusItems]] for full lists).
 
 ```csharp
 var myStatus = new StatusItem(
@@ -129,6 +133,8 @@ SimHashes.Sand, SimHashes.Regolith, SimHashes.Obsidian
 // Convert to Tag
 SimHashes.Water.CreateTag()
 ```
+
+See [[Elements|Data-Elements]] for all SimHash IDs.
 
 ## Entity Component System Essentials
 

@@ -1,5 +1,7 @@
 # Debugging and Testing ONI Mods
 
+> **Tip:** The [[Game Data Index|Game-Data-Index]] has pre-extracted tables for elements, buildings, skills, and more. Check there before decompiling.
+
 ## Log File Locations
 
 | Platform | Path |

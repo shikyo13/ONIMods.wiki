@@ -2,7 +2,7 @@
 
 ## New Elements
 
-ONI's element system is built on the **`SimHashes`** enum (every element has a unique hash), the **`ElementLoader`** static class, and YAML definition files in `StreamingAssets/elements/`. Element properties include thermal conductivity, specific heat capacity, state transitions, hardness, viscosity, and sublimation behavior.
+ONI's element system is built on the **`SimHashes`** enum (every element has a unique hash), the **`ElementLoader`** static class, and YAML definition files in `StreamingAssets/elements/`. See [[Elements|Data-Elements]] for the full list of ~191 element IDs. Element properties include thermal conductivity, specific heat capacity, state transitions, hardness, viscosity, and sublimation behavior.
 
 **Modifying existing elements** is straightforward via an `ElementLoader.Load` postfix (see [[Creating Buildings]]). **Adding entirely new elements** is substantially harder because you must extend the `SimHashes` enum, register with the native C++ simulation, and provide a `Substance` with rendering data. Most mods modify existing elements rather than adding new ones.
 
@@ -61,7 +61,7 @@ new ComplexRecipe(recipeId, inputs, outputs)
 };
 ```
 
-**Key recipe building IDs:** `CookingStation`, `GourmetCookingStation`, `MicrobeMusher`, `RockCrusher`, `MetalRefinery`, `GlassForge`, `Kiln`, `SupermaterialRefinery`, `Apothecary`
+**Key recipe building IDs:** `CookingStation`, `GourmetCookingStation`, `MicrobeMusher`, `RockCrusher`, `MetalRefinery`, `GlassForge`, `Kiln`, `SupermaterialRefinery`, `Apothecary`. See [[Buildings|Data-Buildings]] for all building config IDs.
 
 ## New Creatures
 
@@ -126,7 +126,7 @@ public class MyCreatureConfig : IEntityConfig
 
 **Navigation types:** `NavType.Floor` (Hatch), `NavType.Hover` (Slickster, Puft), `NavType.Swim` (Pacu). **Nav grids:** `"WalkerNavGrid"`, `"FlyerNavGrid"`, `"SwimmerNavGrid"`, `"DreckoNavGrid"`.
 
-**Key creature components:** `CreatureCalorieMonitor.Def` (hunger), `FertilityMonitor.Def` (egg laying), `IncubationMonitor.Def` (egg hatching), `OvercrowdingMonitor.Def` (crowding), `BabyMonitor.Def` (growing up).
+**Key creature components:** `CreatureCalorieMonitor.Def` (hunger), `FertilityMonitor.Def` (egg laying), `IncubationMonitor.Def` (egg hatching), `OvercrowdingMonitor.Def` (crowding), `BabyMonitor.Def` (growing up). See [[Components|Data-Components]] for commonly used monitors.
 
 ## Kanim Animations
 

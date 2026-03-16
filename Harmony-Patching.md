@@ -160,6 +160,8 @@ Open `Assembly-CSharp.dll` in ILSpy or dnSpy and use these strategies:
 | `Immigration.*` | Printing pod / duplicant selection |
 | `MinionConfig.CreatePrefab()` | Duplicant stats and traits |
 
+The [[Game Data Index|Game-Data-Index]] lists IDs for all major game databases.
+
 ### Harmony best practices
 
 **Prefer Postfix over destructive Prefix** - postfixes compose naturally across mods. Returning `false` from a prefix blocks all subsequent prefixes and the original method.

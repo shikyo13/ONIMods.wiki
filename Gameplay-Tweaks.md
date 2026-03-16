@@ -62,6 +62,8 @@ public static class RockCrusher_AddRecipe_Patch
 }
 ```
 
+See [[Elements|Data-Elements]] for all SimHash IDs.
+
 ### Modifying the research tree
 
 ```csharp

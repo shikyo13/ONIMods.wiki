@@ -69,6 +69,7 @@ namespace MyMod
 
         public override void ConfigureBuildingTemplate(GameObject go, Tag prefab_tag)
         {
+            // See [[Rooms|Data-Rooms]] for room type requirements.
             go.GetComponent<KPrefabID>().AddTag(
                 RoomConstraints.ConstraintTags.IndustrialMachinery);
 
@@ -105,6 +106,7 @@ namespace MyMod
                 new ElementConverter.OutputElement(0.112f, SimHashes.Hydrogen, 0, false,
                     false, 0f, 0.5f, 1f, byte.MaxValue, 0)
             };
+            // See [[Elements|Data-Elements]] for all element IDs.
         }
 
         public override void DoPostConfigureComplete(GameObject go)
@@ -151,6 +153,7 @@ public static class RegisterBuilding_Patch
         // Add to build menu - categories: "Base", "Oxygen", "Power", "Food",
         // "Plumbing", "HVAC", "Refining", "Medical", "Furniture", "Equipment",
         // "Utilities", "Automation", "Shipping", "Rocketry"
+        // See [[Buildings|Data-Buildings]] for building IDs and tech tree placement.
         ModUtil.AddBuildingToPlanScreen("Oxygen", MyCustomBuildingConfig.ID);
     }
 }

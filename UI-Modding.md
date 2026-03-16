@@ -11,6 +11,8 @@ ONI wraps Unity's UGUI system in Klei-specific classes. The key base classes are
 - **`OverlayScreen`** - manages overlay modes (temperature, power, plumbing)
 - **`ScreenManager`** - manages the active screen stack
 
+See [[Components|Data-Components]] for commonly used game component types.
+
 ## Modifying Existing UI
 
 Patch the target screen's lifecycle methods and navigate the Transform hierarchy:
