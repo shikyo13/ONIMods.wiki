@@ -7,10 +7,14 @@
 ```
 Windows:  %USERPROFILE%\Documents\Klei\OxygenNotIncluded\mods\
 macOS:    ~/Library/Application Support/unity.Klei.Oxygen Not Included/mods/
-Linux:    ~/.config/unity3d/Klei/Oxygen Not Included/mods/
+Linux:    ~/.config/unity3d/Klei/OxygenNotIncluded/mods/
 ```
 
-Each location contains three subdirectories: **`dev/`** (development mods, always loaded), **`local/`** (manually installed), and **`Steam/`** (Workshop subscriptions, managed by Steam).
+Each location contains three subdirectories:
+
+- **`Dev/`** - development mods. Survives crashes and is never auto-disabled, making it the best choice during development.
+- **`Steam/`** - Workshop subscriptions, managed by Steam. Updated automatically when you push a Workshop update.
+- **`Local/`** - manually installed mods. Useful for sharing builds outside the Workshop.
 
 ### Individual mod folder structure
 
@@ -44,10 +48,10 @@ APIVersion: 2                  # REQUIRED for DLL mods (Harmony 2.0)
 
 | Field | Required | Values |
 |-|-|-|
-| `supportedContent` | Yes | `VANILLA_ID`, `EXPANSION1_ID`, `ALL`, or comma-separated |
-| `minimumSupportedBuild` | Yes | Game build number from main menu |
-| `version` | Recommended | Displayed in mod list |
-| `APIVersion` | Yes (DLL mods) | Must be `2` - without this, DLL mods are silently disabled |
+| `supportedContent` | Yes | `VANILLA_ID` (base game only), `EXPANSION1_ID` (Spaced Out only), `ALL` (both) |
+| `minimumSupportedBuild` | Yes | Earliest compatible game build number (visible on the main menu) |
+| `version` | Recommended | Display string shown in the mod list - the game prepends "v" automatically |
+| `APIVersion` | Yes (DLL mods) | Must be `2` for Harmony 2 / HarmonyLib mods - without this, DLL mods are silently disabled |
 
 ### mod.yaml - display metadata
 
@@ -57,7 +61,17 @@ description: "A description of what this mod does"
 staticID: "MyMod.AuthorName"
 ```
 
-The **`staticID`** is used as the Harmony instance ID and enables cross-install-method mod detection.
+| Field | Purpose |
+|-|-|
+| `title` | Displayed in the Steam Workshop listing and the in-game mod manager |
+| `description` | Reserved field - currently unused by the game, but parsed and stored |
+| `staticID` | Globally unique identifier used as the Harmony instance ID and for cross-install-method mod detection |
+
+**Warning:** never change `staticID` after publishing. Save files reference it internally, so renaming it will break existing saves that depend on your mod.
+
+### YAML encoding gotcha
+
+Both `mod.yaml` and `mod_info.yaml` must be saved as **UTF-8 without BOM**. Visual Studio defaults to UTF-8 with BOM, which causes silent parsing failures - the game reads the file but ignores all fields. Use a plain text editor, VS Code, or configure Visual Studio's encoding explicitly when saving these files.
 
 ### The mod loading pipeline
 
@@ -157,12 +171,12 @@ public override void OnAllModsLoaded(Harmony harmony, IReadOnlyList<Mod> mods)
 }
 ```
 
-**Available properties:**
-- `assembly` - your mod's Assembly
-- `path` - your mod's folder path
-- `mod` - the Mod instance
-- `mod.title`, `mod.staticID`, `mod.description` - from mod.yaml
-- `mod.packageModInfo` - from mod_info.yaml
+**Available properties on `this` inside UserMod2:**
+- `assembly` - this mod's `System.Reflection.Assembly` reference, useful for loading embedded resources
+- `path` - the mod folder directory on disk (e.g. for reading config files at runtime)
+- `mod` - the `KMod.Mod` instance for this mod
+- `mod.title`, `mod.staticID`, `mod.description` - values parsed from mod.yaml
+- `mod.packageModInfo` - the parsed `mod_info.yaml` data (version, supported content, etc.)
 
 **Constraints:**
 - Maximum one UserMod2 per DLL (but a Mod with multiple DLLs can have multiple UserMod2 classes)

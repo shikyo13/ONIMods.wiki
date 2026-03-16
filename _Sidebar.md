@@ -9,6 +9,7 @@
 - [[Gameplay Tweaks]]
 - [[Creating Buildings]]
 - [[New Content]]
+- [[Animations]]
 - [[UI Modding]]
 - [[Mod Configuration]]
 - [[Debugging]]
@@ -17,6 +18,7 @@
 
 **ONI Reference**
 - [[Key API Reference|Key-API-Reference]]
+- [[Modding API History|Modding-API-History]]
 - [[Community Resources|Community-Resources]]
 
 **Game Data Tables**
