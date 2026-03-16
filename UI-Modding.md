@@ -4,12 +4,12 @@
 
 ONI wraps Unity's UGUI system in Klei-specific classes. The key base classes are:
 
-- **`KScreen`** — base class for all screens, with lifecycle methods `OnPrefabInit`, `OnActivate`, `OnDeactivate`, `OnKeyDown`
-- **`KModal`** — modal dialog that blocks input to screens beneath it
-- **`KButton`**, **`KScrollRect`**, **`LocText`** — Klei wrappers for buttons, scrolling, and localized text
-- **`DetailsScreen`** — the right-side panel showing selected entity details, hosts side screens
-- **`OverlayScreen`** — manages overlay modes (temperature, power, plumbing)
-- **`ScreenManager`** — manages the active screen stack
+- **`KScreen`** - base class for all screens, with lifecycle methods `OnPrefabInit`, `OnActivate`, `OnDeactivate`, `OnKeyDown`
+- **`KModal`** - modal dialog that blocks input to screens beneath it
+- **`KButton`**, **`KScrollRect`**, **`LocText`** - Klei wrappers for buttons, scrolling, and localized text
+- **`DetailsScreen`** - the right-side panel showing selected entity details, hosts side screens
+- **`OverlayScreen`** - manages overlay modes (temperature, power, plumbing)
+- **`ScreenManager`** - manages the active screen stack
 
 ## Modifying Existing UI
 
@@ -66,7 +66,7 @@ public class MyCustomSideScreen : SideScreenContent
 }
 ```
 
-> **Note:** `SetTarget` is called on the very first selection *before* `OnPrefabInit` runs — handle null cases in your code.
+> **Note:** `SetTarget` is called on the very first selection *before* `OnPrefabInit` runs - handle null cases in your code.
 
 ## Adding Custom Overlays
 
@@ -107,8 +107,8 @@ canvasGO.AddComponent<GraphicRaycaster>();
 ```
 
 **Key gotchas:**
-- `new GameObject()` only has `Transform`. You must `AddComponent<Image>()` (or any UI component) before `GetComponent<RectTransform>()` returns non-null — `Image` auto-adds a `RectTransform`.
-- `TextMeshProUGUI` and `Image` cannot share the same GameObject — TMP needs its own child GO.
+- `new GameObject()` only has `Transform`. You must `AddComponent<Image>()` (or any UI component) before `GetComponent<RectTransform>()` returns non-null - `Image` auto-adds a `RectTransform`.
+- `TextMeshProUGUI` and `Image` cannot share the same GameObject - TMP needs its own child GO.
 - To respect the game's UI Scale slider: read `KPlayerPrefs.GetFloat(KCanvasScaler.UIScalePrefKey)` (stored as percentage, 100 = 1x), divide by 100, then adjust your `CanvasScaler.referenceResolution` by dividing the base resolution by that scale factor.
 - `KCanvasScaler` uses `ConstantPixelSize` mode with a stepped resolution scale. If you use `ScaleWithScreenSize`, you handle resolution adaptation automatically but need to incorporate `userScale` manually via the reference resolution trick.
 

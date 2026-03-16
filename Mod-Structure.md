@@ -33,7 +33,7 @@ MyMod/
         └── MyMod.dll
 ```
 
-### mod_info.yaml — required for all mods
+### mod_info.yaml - required for all mods
 
 ```yaml
 supportedContent: ALL          # VANILLA_ID, EXPANSION1_ID, or ALL
@@ -47,9 +47,9 @@ APIVersion: 2                  # REQUIRED for DLL mods (Harmony 2.0)
 | `supportedContent` | Yes | `VANILLA_ID`, `EXPANSION1_ID`, `ALL`, or comma-separated |
 | `minimumSupportedBuild` | Yes | Game build number from main menu |
 | `version` | Recommended | Displayed in mod list |
-| `APIVersion` | Yes (DLL mods) | Must be `2` — without this, DLL mods are silently disabled |
+| `APIVersion` | Yes (DLL mods) | Must be `2` - without this, DLL mods are silently disabled |
 
-### mod.yaml — display metadata
+### mod.yaml - display metadata
 
 ```yaml
 title: "My Cool Mod"
@@ -68,12 +68,12 @@ The game follows this sequence on startup:
 3. If the root mod doesn't match, scans `archived_versions/` subfolders for a compatible version
 4. Loads `.dll` files from the matched mod folder
 5. Scans each DLL for classes extending **`KMod.UserMod2`**
-6. If found, calls **`OnLoad(Harmony harmony)`** — you control patching
+6. If found, calls **`OnLoad(Harmony harmony)`** - you control patching
 7. If no `UserMod2` subclass exists, automatically calls `harmony.PatchAll()` on the assembly
 
 ### Entry points
 
-**Option A — UserMod2 (recommended for control):**
+**Option A - UserMod2 (recommended for control):**
 
 ```csharp
 using KMod;
@@ -95,11 +95,11 @@ namespace MyMod
 
 Rules: at most **one** `UserMod2` per DLL, must not be abstract. Calling `base.OnLoad(harmony)` invokes `harmony.PatchAll()`.
 
-**Option B — Auto-patching (simplest):**
+**Option B - Auto-patching (simplest):**
 
-Just annotate patch classes with `[HarmonyPatch]` — no entry point class needed. The game discovers and applies all patches automatically.
+Just annotate patch classes with `[HarmonyPatch]` - no entry point class needed. The game discovers and applies all patches automatically.
 
-### Hello world mod — complete example
+### Hello world mod - complete example
 
 **Patches.cs:**
 ```csharp
@@ -130,13 +130,13 @@ Deploy the DLL + YAML to `mods/local/HelloWorldMod/` and check `Player.log` at `
 
 ### Base game vs Spaced Out DLC compatibility
 
-Use `supportedContent: ALL` if your mod works with both. For runtime DLC detection, call **`DlcManager.IsExpansion1Active()`**. The `archived_versions/` system lets you ship separate builds for different game versions — the root folder holds the current version while archived subfolders serve older builds.
+Use `supportedContent: ALL` if your mod works with both. For runtime DLC detection, call **`DlcManager.IsExpansion1Active()`**. The `archived_versions/` system lets you ship separate builds for different game versions - the root folder holds the current version while archived subfolders serve older builds.
 
 ### UserMod2 full lifecycle
 
 `UserMod2` provides two override points:
 
-**`OnLoad(Harmony harmony)`** — called when your mod DLL loads. If you override this, call `base.OnLoad(harmony)` to trigger automatic `PatchAll()`. You can run code before or after the base call:
+**`OnLoad(Harmony harmony)`** - called when your mod DLL loads. If you override this, call `base.OnLoad(harmony)` to trigger automatic `PatchAll()`. You can run code before or after the base call:
 
 ```csharp
 public override void OnLoad(Harmony harmony)
@@ -147,7 +147,7 @@ public override void OnLoad(Harmony harmony)
 }
 ```
 
-**`OnAllModsLoaded(Harmony harmony, IReadOnlyList<Mod> mods)`** — called after ALL mods finish loading. Use for mod compatibility checks:
+**`OnAllModsLoaded(Harmony harmony, IReadOnlyList<Mod> mods)`** - called after ALL mods finish loading. Use for mod compatibility checks:
 
 ```csharp
 public override void OnAllModsLoaded(Harmony harmony, IReadOnlyList<Mod> mods)
@@ -158,11 +158,11 @@ public override void OnAllModsLoaded(Harmony harmony, IReadOnlyList<Mod> mods)
 ```
 
 **Available properties:**
-- `assembly` — your mod's Assembly
-- `path` — your mod's folder path
-- `mod` — the Mod instance
-- `mod.title`, `mod.staticID`, `mod.description` — from mod.yaml
-- `mod.packageModInfo` — from mod_info.yaml
+- `assembly` - your mod's Assembly
+- `path` - your mod's folder path
+- `mod` - the Mod instance
+- `mod.title`, `mod.staticID`, `mod.description` - from mod.yaml
+- `mod.packageModInfo` - from mod_info.yaml
 
 **Constraints:**
 - Maximum one UserMod2 per DLL (but a Mod with multiple DLLs can have multiple UserMod2 classes)

@@ -1,6 +1,6 @@
 > ← [[Game Data Index|Game-Data-Index]] | [[Home]]
 
-# Expressions & Faces — ONI Data Map
+# Expressions & Faces - ONI Data Map
 Game build: U58-717001 | Generated: 2026-03-16
 
 ## Expression Class Structure
@@ -14,9 +14,9 @@ Game build: U58-717001 | Generated: 2026-03-16
 
 | Field | Type | Notes |
 |-|-|-|
-| hash | HashedString | Anim hash — matches kanim animation name |
+| hash | HashedString | Anim hash - matches kanim animation name |
 | headFXHash | HashedString | VFX overlay hash (null if no VFX) |
-| SYMBOL_PREFIX | string (const) | `"headfx_"` — prepended to build headFX symbol name |
+| SYMBOL_PREFIX | string (const) | `"headfx_"` - prepended to build headFX symbol name |
 
 ## Expressions
 
@@ -106,9 +106,9 @@ Ordered by constructor insertion (highest priority first = last inserted gets lo
 | Sick | 19 | 23 | |
 | Sparkle | 27 (raw) | 28 | Raw eye value is overlay; mods may override to eye=22 mouth=28 |
 | Uncomfortable | 1 | 1 | |
-| Dead | 0 | 0 | Not in kanim — uses fallback; blink fallback #2 |
+| Dead | 0 | 0 | Not in kanim - uses fallback; blink fallback #2 |
 | Productive | 12 | 31 | |
-| Sleep | 4 | — | Eye frame 4 = closed eyes; used for blink via `GetBlinkFrame()` |
+| Sleep | 4 | - | Eye frame 4 = closed eyes; used for blink via `GetBlinkFrame()` |
 
 ## KAnim Symbol Layers
 
@@ -136,7 +136,7 @@ Source: `head_master_swap_kanim` (43 animations). Frame indices are from runtime
 |-|-|-|-|-|-|-|-|
 | neutral | Neutral | 0 | 0 | 11.35 | -82.65 | 19.35 | -40.40 |
 | happy | Happy | 0 | 22 | 11.35 | -82.65 | 19.35 | -40.40 |
-| veryhappy | — | 7 | 8 | 11.35 | -82.65 | 19.35 | -40.40 |
+| veryhappy | - | 7 | 8 | 11.35 | -82.65 | 19.35 | -40.40 |
 | uncomfortable | Uncomfortable | 1 | 1 | 11.35 | -82.65 | 19.35 | -40.40 |
 | cold | Cold | 3 | 2 | 11.35 | -82.65 | 19.35 | -40.40 |
 | hot | Hot | 2 | 3 | 11.35 | -82.65 | 19.35 | -40.40 |
@@ -144,24 +144,24 @@ Source: `head_master_swap_kanim` (43 animations). Frame indices are from runtime
 | hungry | Hungry | 5 | 6 | 11.35 | -82.65 | 19.35 | -40.40 |
 | angry | Angry | 6 | 1 | 11.35 | -82.65 | 19.35 | -40.40 |
 | suffocate | Suffocate | 3 | 7 | 11.35 | -82.65 | 19.35 | -40.40 |
-| dead_on_back | — | 9 | 10 | 11.35 | -82.65 | 19.35 | -40.40 |
-| fatigue_loop | — | 4 | 13 | 11.35 | -82.65 | 19.35 | -40.40 |
-| raging | — | 10 | 2 | 11.35 | -82.65 | 19.35 | -40.40 |
-| dead_skull | — | 16 | 18 | 11.35 | -82.65 | 19.35 | -40.40 |
-| insanity | — | 15 | 21 | 11.35 | -82.65 | 19.35 | -40.40 |
-| stressed | — | 18 | 20 | 11.35 | -82.65 | 19.35 | -40.40 |
-| ui | — | 0 | 0 | 11.35 | -82.65 | 19.35 | -40.40 |
+| dead_on_back | - | 9 | 10 | 11.35 | -82.65 | 19.35 | -40.40 |
+| fatigue_loop | - | 4 | 13 | 11.35 | -82.65 | 19.35 | -40.40 |
+| raging | - | 10 | 2 | 11.35 | -82.65 | 19.35 | -40.40 |
+| dead_skull | - | 16 | 18 | 11.35 | -82.65 | 19.35 | -40.40 |
+| insanity | - | 15 | 21 | 11.35 | -82.65 | 19.35 | -40.40 |
+| stressed | - | 18 | 20 | 11.35 | -82.65 | 19.35 | -40.40 |
+| ui | - | 0 | 0 | 11.35 | -82.65 | 19.35 | -40.40 |
 | zombie | Zombie | 17 | 23 | 11.35 | -82.65 | 19.35 | -40.40 |
-| clenched | — | 18 | 24 | 11.35 | -82.65 | 19.35 | -40.40 |
+| clenched | - | 18 | 24 | 11.35 | -82.65 | 19.35 | -40.40 |
 | sick | Sick | 19 | 23 | 16.35 | -78.15 | 17.35 | -35.40 |
 | spores | SickSpores | 17 | 23 | 11.35 | -82.65 | 19.25 | -40.75 |
 | fiery | SickFierySkin | 19 | 23 | 16.35 | -78.15 | 17.35 | -35.40 |
-| disgusted | — | 20 | 25 | 11.35 | -82.65 | 19.35 | -40.40 |
-| oo | — | 8 | 9 | 11.35 | -82.65 | 19.35 | -40.40 |
-| ah | — | 8 | 8 | 11.35 | -82.65 | 19.35 | -40.40 |
-| grr | — | 0 | 24 | 11.35 | -82.65 | 19.35 | -40.40 |
-| elated | — | 21 | 29 | 11.35 | -82.65 | 19.35 | -40.40 |
-| cry | — | 22 | 20 | 11.35 | -82.65 | 20.35 | -35.40 |
+| disgusted | - | 20 | 25 | 11.35 | -82.65 | 19.35 | -40.40 |
+| oo | - | 8 | 9 | 11.35 | -82.65 | 19.35 | -40.40 |
+| ah | - | 8 | 8 | 11.35 | -82.65 | 19.35 | -40.40 |
+| grr | - | 0 | 24 | 11.35 | -82.65 | 19.35 | -40.40 |
+| elated | - | 21 | 29 | 11.35 | -82.65 | 19.35 | -40.40 |
+| cry | - | 22 | 20 | 11.35 | -82.65 | 20.35 | -35.40 |
 | sickcold | SickCold | 21 | 2 | 11.35 | -82.65 | 19.35 | -40.40 |
 | pollen | Pollen | 21 | 20 | 16.35 | -78.15 | 17.35 | -35.40 |
 | productive | Productive | 12 | 31 | 11.35 | -82.65 | 19.35 | -40.40 |
@@ -176,7 +176,7 @@ Source: `head_master_swap_kanim` (43 animations). Frame indices are from runtime
 | radiation4 | Radiation4 | 16 | 25 | 16.35 | -78.15 | 20.45 | -37.95 |
 | music | Music | 7 | 34 | 11.35 | -82.65 | 19.35 | -40.40 |
 | robotdance | Robodancer | 14 | 36 | 11.35 | -82.65 | 20.35 | -45.40 |
-| rest_loop | — | 37 | 9 | 56.35 | -82.65 | 48.70 | -41.05 |
+| rest_loop | - | 37 | 9 | 56.35 | -82.65 | 48.70 | -41.05 |
 
 ### ExpressionType to Frame (Resolved)
 
@@ -193,7 +193,7 @@ Source: `head_master_swap_kanim` (43 animations). Frame indices are from runtime
 | Sick | Sick | 19 | 23 |  |
 | Sparkle | Sparkle | 27 | 28 | override: eye=22 mouth=28 (kanim values are overlay) |
 | Uncomfortable | Uncomfortable | 1 | 1 |  |
-| Dead | Death | 0 | 0 | fallback — not in kanim |
+| Dead | Death | 0 | 0 | fallback - not in kanim |
 | Productive | Productive | 12 | 31 |  |
 
 ### Blink

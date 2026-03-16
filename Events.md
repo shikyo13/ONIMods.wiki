@@ -31,8 +31,8 @@ Fires when a dupe widget is added to or removed from the bar.
 ```csharp
 DSBApi.OnWidgetCreated(e =>
 {
-    // e.Widget — the DupePortraitWidget instance
-    // e.Snapshot — the dupe's current snapshot
+    // e.Widget - the DupePortraitWidget instance
+    // e.Snapshot - the dupe's current snapshot
 });
 
 DSBApi.OnWidgetDestroyed(e =>
@@ -48,7 +48,7 @@ Fires after each dupe's data is refreshed (every 0.25s).
 ```csharp
 DSBApi.OnSnapshotUpdated(e =>
 {
-    // e.Snapshot — the updated DupeSnapshot
+    // e.Snapshot - the updated DupeSnapshot
     // Fires once per dupe per update cycle
 });
 ```

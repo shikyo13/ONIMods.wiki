@@ -18,8 +18,8 @@ Your hook receives a `TooltipContext` with three properties:
 
 | Property | Type | Description |
 |-|-|-|
-| `Snapshot` | `DupeSnapshot` | Current dupe state — stress, health, breath, temperature, alerts, identity, etc. Read-only |
-| `Text` | `StringBuilder` | The full tooltip text. Mutable — you can append, insert at any position, or clear and rewrite |
+| `Snapshot` | `DupeSnapshot` | Current dupe state - stress, health, breath, temperature, alerts, identity, etc. Read-only |
+| `Text` | `StringBuilder` | The full tooltip text. Mutable - you can append, insert at any position, or clear and rewrite |
 | `AlertSlotIndex` | `int` | Number of active alert text slots (built-in + custom) |
 
 ## Examples
@@ -62,7 +62,7 @@ If your hook throws, the exception is caught and logged as a `[DSB API]` warning
 
 DSB tooltips use TextMeshPro. You can use TMP rich text tags:
 
-- `<color=#hex>text</color>` — colored text
-- `<b>text</b>` — bold
-- `<i>text</i>` — italic
-- `<size=14>text</size>` — font size
+- `<color=#hex>text</color>` - colored text
+- `<b>text</b>` - bold
+- `<i>text</i>` - italic
+- `<size=14>text</size>` - font size

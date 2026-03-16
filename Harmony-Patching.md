@@ -1,10 +1,10 @@
 # Harmony Patching
 
-## Harmony patching — the core modding technique
+## Harmony patching - the core modding technique
 
 ### Fundamentals
 
-ONI ships **Harmony 2.0.4.0**. Import with `using HarmonyLib;` (never the old `using Harmony;`). Mods do not bundle their own `0Harmony.dll` — the game provides it.
+ONI ships **Harmony 2.0.4.0**. Import with `using HarmonyLib;` (never the old `using Harmony;`). Mods do not bundle their own `0Harmony.dll` - the game provides it.
 
 **Attribute-based patching** (most common):
 ```csharp
@@ -22,18 +22,18 @@ var postfix = typeof(MyPatch).GetMethod("Postfix");
 harmony.Patch(original, postfix: new HarmonyMethod(postfix));
 ```
 
-### Prefix patches — run before the original method
+### Prefix patches - run before the original method
 
 Prefixes can inspect/modify arguments, skip the original entirely (return `false`), or set the return value early. All patch methods must be `static`.
 
 **Injected parameters:**
-- `__instance` — the object instance (`this`) for instance methods
-- `__result` — the return value (use `ref` to set it)
-- `__state` — data passed from prefix to postfix
+- `__instance` - the object instance (`this`) for instance methods
+- `__result` - the return value (use `ref` to set it)
+- `__state` - data passed from prefix to postfix
 - Named parameters matching original method parameters (use `ref` to modify)
-- `___privateFieldName` — access private fields (three underscores + field name)
+- `___privateFieldName` - access private fields (three underscores + field name)
 
-**Example — modifying a return value and skipping the original:**
+**Example - modifying a return value and skipping the original:**
 ```csharp
 [HarmonyPatch(typeof(SomeClass), "GetValue")]
 public static class SomeClass_GetValue_Patch
@@ -46,7 +46,7 @@ public static class SomeClass_GetValue_Patch
 }
 ```
 
-**Real ONI example — suppressing camera setup:**
+**Real ONI example - suppressing camera setup:**
 ```csharp
 [HarmonyPatch(typeof(CameraController), "OnPrefabInit")]
 public static class CameraController_OnPrefabInit_Patch
@@ -58,11 +58,11 @@ public static class CameraController_OnPrefabInit_Patch
 }
 ```
 
-### Postfix patches — run after the original method
+### Postfix patches - run after the original method
 
 Postfixes always run (even if a prefix skipped the original) and are the **preferred patch type** for mod compatibility.
 
-**Real ONI example — changing Manual Generator wattage from 400W to 600W:**
+**Real ONI example - changing Manual Generator wattage from 400W to 600W:**
 ```csharp
 [HarmonyPatch(typeof(ManualGeneratorConfig), "CreateBuildingDef")]
 public static class ManualGeneratorConfig_CreateBuildingDef_Patch
@@ -74,7 +74,7 @@ public static class ManualGeneratorConfig_CreateBuildingDef_Patch
 }
 ```
 
-**Real ONI example — enriching geyser tooltips with average output:**
+**Real ONI example - enriching geyser tooltips with average output:**
 ```csharp
 [HarmonyPatch(typeof(Geyser), nameof(Geyser.GetDescriptors))]
 public static class Geyser_GetDescriptors_Patch
@@ -96,7 +96,7 @@ public static class Geyser_GetDescriptors_Patch
 }
 ```
 
-### Transpiler patches — IL code manipulation
+### Transpiler patches - IL code manipulation
 
 Transpilers rewrite the method's CIL bytecode at patch time. They run **once**, add no runtime overhead, and compose with other transpilers. Use them when you need to change logic **in the middle** of a method.
 
@@ -123,7 +123,7 @@ public static class ClusterMapScreen_OnKeyDown_Patch
         }
 
         if (!patched)
-            Debug.LogWarning("[MyMod] Transpiler failed — game version may have changed.");
+            Debug.LogWarning("[MyMod] Transpiler failed - game version may have changed.");
 
         return codes;
     }
@@ -132,21 +132,21 @@ public static class ClusterMapScreen_OnKeyDown_Patch
 
 **When to use transpilers vs prefix/postfix:**
 
-- Change return value — **Postfix** with `ref __result`
-- Change arguments — **Prefix** with `ref` parameters
-- Skip method entirely — **Prefix** returning `false`
-- Modify logic **mid-method** — **Transpiler**
-- Change a specific constant deep inside a method — **Transpiler**
+- Change return value - **Postfix** with `ref __result`
+- Change arguments - **Prefix** with `ref` parameters
+- Skip method entirely - **Prefix** returning `false`
+- Modify logic **mid-method** - **Transpiler**
+- Change a specific constant deep inside a method - **Transpiler**
 
 ### Finding methods to patch with decompilers
 
 Open `Assembly-CSharp.dll` in ILSpy or dnSpy and use these strategies:
 
-1. **Search by keyword** — search for "calories", "stress", "wattage" to find relevant code
-2. **Follow UI strings** — search for in-game text like "Wheezewort" to find the code name ("Coldbreather")
-3. **Look at `*Config` classes** — every building has a `[BuildingName]Config.cs` with `CreateBuildingDef()`
-4. **Browse TUNING namespace** — all balance constants are organized here
-5. **Check existing mods on GitHub** — search for similar functionality
+1. **Search by keyword** - search for "calories", "stress", "wattage" to find relevant code
+2. **Follow UI strings** - search for in-game text like "Wheezewort" to find the code name ("Coldbreather")
+3. **Look at `*Config` classes** - every building has a `[BuildingName]Config.cs` with `CreateBuildingDef()`
+4. **Browse TUNING namespace** - all balance constants are organized here
+5. **Check existing mods on GitHub** - search for similar functionality
 
 **Commonly patched methods:**
 
@@ -162,11 +162,11 @@ Open `Assembly-CSharp.dll` in ILSpy or dnSpy and use these strategies:
 
 ### Harmony best practices
 
-**Prefer Postfix over destructive Prefix** — postfixes compose naturally across mods. Returning `false` from a prefix blocks all subsequent prefixes and the original method.
+**Prefer Postfix over destructive Prefix** - postfixes compose naturally across mods. Returning `false` from a prefix blocks all subsequent prefixes and the original method.
 
 **Use unique Harmony IDs** following reverse domain notation: `"com.myname.mymod"`. In ONI's built-in system, the ID defaults from `staticID` in `mod.yaml`.
 
-**Always wrap patch logic in try/catch** — uncaught exceptions in patches crash the game:
+**Always wrap patch logic in try/catch** - uncaught exceptions in patches crash the game:
 ```csharp
 [HarmonyPatch(typeof(SomeClass), "SomeMethod")]
 public static class SafePatch

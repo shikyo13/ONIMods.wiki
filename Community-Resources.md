@@ -38,9 +38,9 @@ The dominant community library. NuGet package `PLib 4.19.0+` (ILMerged into outp
 
 ## Community Channels
 
-- **ONI Modding Discord** (linked from Klei Forums) — most active source of current help, real-time troubleshooting
-- **Klei Forums — Modding subforum** (forums.kleientertainment.com) — official venue, slower but archived and searchable
-- **[Harmony 2.0 docs](https://harmony.pardeike.net)** — full patching library reference: prefixes, postfixes, transpilers, finalizers
+- **ONI Modding Discord** (linked from Klei Forums) - most active source of current help, real-time troubleshooting
+- **Klei Forums - Modding subforum** (forums.kleientertainment.com) - official venue, slower but archived and searchable
+- **[Harmony 2.0 docs](https://harmony.pardeike.net)** - full patching library reference: prefixes, postfixes, transpilers, finalizers
 
 ## Modding Infrastructure (Post-Mergedown)
 
@@ -49,7 +49,7 @@ Since the 2021 Mergedown update, ONI has built-in mod loading. No external mod l
 - **`mod_info.yaml`**: Declares `supportedContent` (ALL, VANILLA_ID, EXPANSION1_ID) and `APIVersion: 2`
 - **`mod.yaml`**: Title, description, `staticID` for Workshop identification
 - **Mod load order**: Game scans `Documents/Klei/OxygenNotIncluded/mods/local/` and Steam Workshop folders, loads DLLs matching `mod_info.yaml`, calls `OnLoad(Harmony)` on `UserMod2` subclasses
-- **No IL2CPP**: ONI ships standard Mono/.NET assemblies — direct Harmony patching works without extra tooling
+- **No IL2CPP**: ONI ships standard Mono/.NET assemblies - direct Harmony patching works without extra tooling
 
 ---
 

@@ -8,7 +8,7 @@
 | macOS | `~/Library/Application Support/unity.Klei.Oxygen Not Included/Player.log` |
 | Linux | `~/.config/unity3d/Klei/Oxygen Not Included/Player.log` |
 
-The log is **overwritten on each launch** — capture it before restarting. Crash dumps go to `%APPDATA%\..\Local\Temp\Klei\Oxygen Not Included\Crashes`.
+The log is **overwritten on each launch** - capture it before restarting. Crash dumps go to `%APPDATA%\..\Local\Temp\Klei\Oxygen Not Included\Crashes`.
 
 ## Logging From Your Mod
 
@@ -29,12 +29,12 @@ PUtil.LogError("Error");
 
 Create an empty file named **`debug_enable.txt`** in `OxygenNotIncluded_Data/` and restart the game. Key debug hotkeys:
 
-- **Backspace** — open debug tools
-- **Ctrl+F4** — Instant Build Mode (free, instant construction)
-- **Ctrl+F2** — spawn duplicant
-- **Alt+M** — reload mods (limited hot-reload)
-- **Alt+Z** — super speed
-- **Alt+F1** — toggle UI
+- **Backspace** - open debug tools
+- **Ctrl+F4** - Instant Build Mode (free, instant construction)
+- **Ctrl+F2** - spawn duplicant
+- **Alt+M** - reload mods (limited hot-reload)
+- **Alt+Z** - super speed
+- **Alt+F1** - toggle UI
 
 ## Unity Explorer
 
@@ -65,7 +65,7 @@ static Exception Finalizer(Exception __exception)
 
 ## Testing Workflow
 
-1. Use **`mods/dev/`** folder for active development — mods here always load
+1. Use **`mods/dev/`** folder for active development - mods here always load
 2. Use **Ctrl+F4** (Instant Build) to quickly test building mods
 3. Keep a test save that exercises your mod's features
 4. Use **`PUtil.InitLibrary(true)`** to log your mod's version for confirming the correct DLL loaded

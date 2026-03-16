@@ -18,7 +18,7 @@ gameObject.GetComponent<KPrefabID>().AddTag(myTag);
 public static readonly Tag MyTag = TagManager.Create("MyModTag");
 ```
 
-## Db Class — The Game Database Singleton
+## Db Class - The Game Database Singleton
 
 ```csharp
 Db db = Db.Get();
@@ -77,7 +77,7 @@ TUNING.EQUIPMENT.SUITS
 
 ## Strings and Localization
 
-The `STRINGS` class hierarchy mirrors game entities. Search for in-game text to find code names — "Wheezewort" maps to `STRINGS.CREATURES.SPECIES.COLDBREATHER.NAME`, revealing the code name "Coldbreather".
+The `STRINGS` class hierarchy mirrors game entities. Search for in-game text to find code names - "Wheezewort" maps to `STRINGS.CREATURES.SPECIES.COLDBREATHER.NAME`, revealing the code name "Coldbreather".
 
 ```csharp
 // Register strings for a custom building
@@ -91,7 +91,7 @@ new PLocalization().Register();
 
 Translation files go in `strings/` as `.po` files named by language code (e.g., `zh-CN.po`).
 
-## Event System — GameHashes
+## Event System - GameHashes
 
 ONI uses a hash-based messaging system for game events:
 
@@ -118,7 +118,7 @@ gameObject.Trigger((int)GameHashes.OperationalChanged, data);
 gameObject.Unsubscribe(handleId);
 ```
 
-## SimHashes — Element Identifiers
+## SimHashes - Element Identifiers
 
 ```csharp
 SimHashes.Water, SimHashes.DirtyWater, SimHashes.SaltWater
@@ -135,7 +135,7 @@ SimHashes.Water.CreateTag()
 ONI uses a component architecture on Unity's `GameObject` system:
 
 ```csharp
-// Base class — use instead of MonoBehaviour
+// Base class - use instead of MonoBehaviour
 public class MyComponent : KMonoBehaviour
 {
     [Serialize] public float myValue;  // Automatically saved/loaded

@@ -1,6 +1,6 @@
 # Custom Alerts
 
-Register custom alerts to have DSB evaluate them every 0.25s per dupe. Active alerts get badge icons on the portrait widget and entries in the hover tooltip — the same visual treatment as built-in alerts.
+Register custom alerts to have DSB evaluate them every 0.25s per dupe. Active alerts get badge icons on the portrait widget and entries in the hover tooltip - the same visual treatment as built-in alerts.
 
 ## Basic Example
 
@@ -41,9 +41,9 @@ public class SuitAlertMod : KMod.UserMod2
 
 | Field | Type | Default | Required | Description |
 |-|-|-|-|-|
-| `Id` | string | — | Yes | Unique key (e.g. `"MyMod.LowSuitO2"`). Must not collide with other registrations |
-| `DisplayName` | string | — | Yes | Label shown in tooltip when alert is active |
-| `Detector` | `Func<MinionIdentity, bool>` | — | Yes | Called every 0.25s per dupe. Return `true` when alert should show |
+| `Id` | string | - | Yes | Unique key (e.g. `"MyMod.LowSuitO2"`). Must not collide with other registrations |
+| `DisplayName` | string | - | Yes | Label shown in tooltip when alert is active |
+| `Detector` | `Func<MinionIdentity, bool>` | - | Yes | Called every 0.25s per dupe. Return `true` when alert should show |
 | `BaseColor` | Color | white | No | Badge circle color and tooltip text color |
 | `Pattern` | AlertPattern | Pulse | No | Animation pattern: `Pulse`, `Heartbeat`, or `Flicker` |
 | `CycleDuration` | float | 2.0 | No | Animation cycle length in seconds (must be > 0) |
@@ -83,10 +83,10 @@ Up to 3 badges are shown per widget. If built-in + custom alerts exceed 3, lower
 
 Detectors run every 0.25s per dupe on the main thread. Keep them fast:
 
-- **No LINQ** — use loops
-- **No allocations** — avoid `new`, string concatenation, lambda captures
-- **Cache component lookups** — `GetComponent<T>()` every 0.25s is fine, but cache if you can
-- **Early return** — check nulls first, bail early
+- **No LINQ** - use loops
+- **No allocations** - avoid `new`, string concatenation, lambda captures
+- **Cache component lookups** - `GetComponent<T>()` every 0.25s is fine, but cache if you can
+- **Early return** - check nulls first, bail early
 
 ## Validation
 

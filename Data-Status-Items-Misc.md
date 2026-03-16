@@ -1,6 +1,6 @@
 > ← [[Game Data Index|Game-Data-Index]] | [[Home]]
 
-# Misc Status Items — ONI Data Map
+# Misc Status Items - ONI Data Map
 Game build: U58-717001 | Generated: 2026-03-16
 
 63 misc + 11 robot + 89 creature = 163 total fields. Curated to ~140 most useful below.

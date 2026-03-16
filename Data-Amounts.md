@@ -1,6 +1,6 @@
 > ← [[Game Data Index|Game-Data-Index]] | [[Home]]
 
-# Amounts — ONI Data Map
+# Amounts - ONI Data Map
 Game build: U58-717001 | Generated: 2026-03-16
 
 ## Duplicant

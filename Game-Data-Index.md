@@ -1,4 +1,4 @@
-# ONI Game Data Maps — Index
+# ONI Game Data Maps - Index
 Game build: U58-717001 | Generated: 2026-03-16
 
 Indexed reference tables extracted from Assembly-CSharp.dll. Use instead of ad-hoc decompilation lookups.
@@ -11,7 +11,7 @@ Indexed reference tables extracted from Assembly-CSharp.dll. Use instead of ad-h
 | [[Skills|Data-Skills]] | Duplicant skills by group | 52 | 134 |
 | [[Chore Types|Data-Chore-Types]] | Chore types with priority tiers | 142 | 195 |
 | [[Rooms|Data-Rooms]] | Room types with requirements + bonuses | 20 | 101 |
-| [[Elements|Data-Elements]] | SimHashes — all elements by state | 191 | 213 |
+| [[Elements|Data-Elements]] | SimHashes - all elements by state | 191 | 213 |
 | [[Effects|Data-Effects]] | Common effects with modifiers + durations | ~120 | 188 |
 
 ## Usage

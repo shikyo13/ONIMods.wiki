@@ -129,7 +129,7 @@ MELTING_POINT:      TIER0=800 TIER1=1600 TIER2=2400 TIER3=9999
 
 **BuildLocationRule values:** `OnFloor`, `OnCeiling`, `OnWall`, `Anywhere`, `Tile`, `Conduit`, `NotInTiles`, `Behind`, `BuildingAttachPoint`
 
-### Registering the building — strings, build menu, and tech tree
+### Registering the building - strings, build menu, and tech tree
 
 ```csharp
 [HarmonyPatch(typeof(GeneratedBuildings), "LoadGeneratedBuildings")]
@@ -148,7 +148,7 @@ public static class RegisterBuilding_Patch
             $"STRINGS.BUILDINGS.PREFABS.{MyCustomBuildingConfig.ID.ToUpperInvariant()}.EFFECT",
             "Converts Water into Oxygen and Hydrogen.");
 
-        // Add to build menu — categories: "Base", "Oxygen", "Power", "Food",
+        // Add to build menu - categories: "Base", "Oxygen", "Power", "Food",
         // "Plumbing", "HVAC", "Refining", "Medical", "Furniture", "Equipment",
         // "Utilities", "Automation", "Shipping", "Rocketry"
         ModUtil.AddBuildingToPlanScreen("Oxygen", MyCustomBuildingConfig.ID);

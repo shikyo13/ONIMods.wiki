@@ -65,7 +65,7 @@ Passed to tooltip hooks. Read snapshot data, modify tooltip text.
 | Property | Type | Mutable | Description |
 |-|-|-|-|
 | `Snapshot` | `DupeSnapshot` | No | Current dupe state |
-| `Text` | `StringBuilder` | Yes | Full tooltip text — append, insert, or rewrite |
+| `Text` | `StringBuilder` | Yes | Full tooltip text - append, insert, or rewrite |
 | `AlertSlotIndex` | `int` | No | Number of active alert slots |
 
 ---

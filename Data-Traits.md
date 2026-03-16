@@ -1,6 +1,6 @@
 > ← [[Game Data Index|Game-Data-Index]] | [[Home]]
 
-# Traits — ONI Data Map
+# Traits - ONI Data Map
 Game build: U58-717001 | Generated: 2026-03-16
 
 ## Constants

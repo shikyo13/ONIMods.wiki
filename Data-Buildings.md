@@ -1,11 +1,11 @@
 > ← [[Game Data Index|Game-Data-Index]] | [[Home]]
 
-# Buildings — ONI Data Map
+# Buildings - ONI Data Map
 Game build: U58-717001 | Generated: 2026-03-16
 
 Source: `Assembly-CSharp.dll` IBuildingConfig implementors. Building ID = config class name minus "Config" suffix.
 
-## Power — Generators
+## Power - Generators
 
 | Config Class | Building ID | Display Name | Tech | Category |
 |-|-|-|-|-|
@@ -20,7 +20,7 @@ Source: `Assembly-CSharp.dll` IBuildingConfig implementors. Building ID = config
 | SolarPanelConfig | SolarPanel | Solar Panel | RenewableEnergy | Power |
 | NuclearReactorConfig | NuclearReactor | Research Reactor | NuclearRefinement | Power |
 
-## Power — Infrastructure
+## Power - Infrastructure
 
 | Config Class | Building ID | Display Name | Tech | Category |
 |-|-|-|-|-|
@@ -146,7 +146,7 @@ Source: `Assembly-CSharp.dll` IBuildingConfig implementors. Building ID = config
 | DecontaminationShowerConfig | DecontaminationShower | Decontamination Shower | MedicineIV | Medical |
 | CheckpointConfig | Checkpoint | Duplicant Checkpoint | SanitationSciences | Medical |
 
-## Rocketry — Engines
+## Rocketry - Engines
 
 | Config Class | Building ID | Display Name | Tech | Category |
 |-|-|-|-|-|
@@ -158,7 +158,7 @@ Source: `Assembly-CSharp.dll` IBuildingConfig implementors. Building ID = config
 | SugarEngineConfig | SugarEngine | Sugar Engine | EnginesI | Rocketry |
 | HEPEngineConfig | HEPEngine | Radbolt Engine | NuclearPropulsion | Rocketry |
 
-## Rocketry — Modules
+## Rocketry - Modules
 
 | Config Class | Building ID | Display Name | Tech | Category |
 |-|-|-|-|-|

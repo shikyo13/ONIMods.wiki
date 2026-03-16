@@ -1,6 +1,6 @@
 # Mod Configuration and Settings
 
-## PLib Options — The Standard Approach
+## PLib Options - The Standard Approach
 
 PLib is the de facto standard for mod settings. Initialize in `OnLoad`, then define a settings class with attributes:
 
@@ -90,13 +90,13 @@ public static class ConfigManager
 
 PLib 4.0+ is modular and must be ILMerged into your mod DLL:
 
-- **PLib.Core** — initialization, logging, utilities
-- **PLib.Options** — mod settings UI (shown above)
-- **PLib.UI** — builder-pattern UI components (see [[UI Modding]])
-- **PLib.Actions** — custom keybindings rebindable in game options
-- **PLib.Buildings** — simplified building registration (see [[Creating Buildings]])
-- **PLib.Database** — localization (`PLocalization.Register()`), codex entries
-- **PLib.Lighting** — custom light shapes
+- **PLib.Core** - initialization, logging, utilities
+- **PLib.Options** - mod settings UI (shown above)
+- **PLib.UI** - builder-pattern UI components (see [[UI Modding]])
+- **PLib.Actions** - custom keybindings rebindable in game options
+- **PLib.Buildings** - simplified building registration (see [[Creating Buildings]])
+- **PLib.Database** - localization (`PLocalization.Register()`), codex entries
+- **PLib.Lighting** - custom light shapes
 
 ## PLib Options API Reference
 
@@ -243,7 +243,7 @@ public sealed class MyOptions : SingletonOptions<MyOptions>, IOptions
 ```csharp
 [Option("Reset All", "Resets settings to defaults")]
 public Action<object> ResetButton => _ => DoReset();
-// Do NOT add [JsonProperty] — buttons are not serialized
+// Do NOT add [JsonProperty] - buttons are not serialized
 ```
 
 ### Constants

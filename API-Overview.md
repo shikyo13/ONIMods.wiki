@@ -8,7 +8,7 @@ The DuplicantStatusBar mod exposes a public API that lets other mods extend the 
 using DuplicantStatusBar.API.Experimental;
 ```
 
-> **Experimental** — this API may change between versions. The `Experimental` namespace signals that the contract is not yet frozen.
+> **Experimental** - this API may change between versions. The `Experimental` namespace signals that the contract is not yet frozen.
 
 ## Setup
 
@@ -22,7 +22,7 @@ using DuplicantStatusBar.API.Experimental;
 ```
 
 2. All API calls go through the static `DSBApi` class
-3. Check `DSBApi.IsLoaded` before interacting — it returns `false` until the status bar UI initializes
+3. Check `DSBApi.IsLoaded` before interacting - it returns `false` until the status bar UI initializes
 
 ## What You Can Do
 
@@ -49,7 +49,7 @@ handle = DSBApi.RegisterAlert(...);
 handle.Dispose();
 ```
 
-Since `UserMod2` has no `OnUnload`, dispose handles via a `Game.OnDestroy` Harmony postfix, or accept the minor leak — all callbacks are try/caught and tolerate stale state.
+Since `UserMod2` has no `OnUnload`, dispose handles via a `Game.OnDestroy` Harmony postfix, or accept the minor leak - all callbacks are try/caught and tolerate stale state.
 
 ## Error Isolation
 
@@ -57,7 +57,7 @@ All external callbacks are wrapped in try/catch. A broken mod never crashes the 
 
 ## Next Steps
 
-- [Custom Alerts](Custom-Alerts) — Full guide with examples
-- [Tooltip Hooks](Tooltip-Hooks) — Appending custom tooltip lines
-- [Events](Events) — Listening to state changes
-- [API Reference](API-Reference) — Complete type and method reference
+- [Custom Alerts](Custom-Alerts) - Full guide with examples
+- [Tooltip Hooks](Tooltip-Hooks) - Appending custom tooltip lines
+- [Events](Events) - Listening to state changes
+- [API Reference](API-Reference) - Complete type and method reference

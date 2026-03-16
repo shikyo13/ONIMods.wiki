@@ -6,7 +6,7 @@ ONI's element system is built on the **`SimHashes`** enum (every element has a u
 
 **Modifying existing elements** is straightforward via an `ElementLoader.Load` postfix (see [[Creating Buildings]]). **Adding entirely new elements** is substantially harder because you must extend the `SimHashes` enum, register with the native C++ simulation, and provide a `Substance` with rendering data. Most mods modify existing elements rather than adding new ones.
 
-> **Critical pitfall:** `ElementLoader` is not available during early initialization. Never call `ElementLoader.FindElementByHash()` in static field initializers — use `SimHashes.Water.CreateTag()` instead.
+> **Critical pitfall:** `ElementLoader` is not available during early initialization. Never call `ElementLoader.FindElementByHash()` in static field initializers - use `SimHashes.Water.CreateTag()` instead.
 
 ## New Food Items
 
@@ -130,7 +130,7 @@ public class MyCreatureConfig : IEntityConfig
 
 ## Kanim Animations
 
-ONI uses **Klei Animation (kanim)** — a proprietary cut-out animation format consisting of three files per animation:
+ONI uses **Klei Animation (kanim)** - a proprietary cut-out animation format consisting of three files per animation:
 
 | File | Content |
 |-|-|
@@ -138,15 +138,15 @@ ONI uses **Klei Animation (kanim)** — a proprietary cut-out animation format c
 | `name_build.bytes` | Build data mapping sprite names to atlas regions |
 | `name_anim.bytes` | Animation banks with frame-by-frame transforms |
 
-Place custom kanims in `YourMod/anim/assets/subfolder/` (files must be in a subfolder, not directly in `anim/`). Reference in code as `Assets.GetAnim("name_kanim")` — note the `_kanim` suffix.
+Place custom kanims in `YourMod/anim/assets/subfolder/` (files must be in a subfolder, not directly in `anim/`). Reference in code as `Assets.GetAnim("name_kanim")` - note the `_kanim` suffix.
 
 **Common animation bank names for buildings:** `"idle"`, `"off"`, `"on"`, `"working_pre"`, `"working_loop"`, `"working_pst"`, `"broken"`. **For creatures:** `"idle_loop"`, `"walk_pre"`, `"walk_loop"`, `"eat_pre"`, `"eat_loop"`. **For items:** `"object"` (single static frame).
 
 ### Tools for Creating Kanims
 
-- **Kanim Explorer** (github.com/romen-h/kanim-explorer) — best current GUI tool for viewing, editing, and creating kanim files. Supports SCML import/export
-- **kanimal-SE** (github.com/skairunner/kanimal-SE) — CLI converter between kanim and Spriter SCML format
-- **kparser** (github.com/daviscook477/kparser) — original Java converter, established the kanim-to-SCML workflow
+- **Kanim Explorer** (github.com/romen-h/kanim-explorer) - best current GUI tool for viewing, editing, and creating kanim files. Supports SCML import/export
+- **kanimal-SE** (github.com/skairunner/kanimal-SE) - CLI converter between kanim and Spriter SCML format
+- **kparser** (github.com/daviscook477/kparser) - original Java converter, established the kanim-to-SCML workflow
 
 **Workflow:** Extract existing kanim -> edit in Spriter (free 2D animation tool) -> convert back with kanimal-SE -> place output files in mod's `anim/assets/` folder.
 
@@ -166,11 +166,11 @@ kanimal-cli.exe kanim <file.scml> --output <folder> --interpolate
 
 ### Critical Constraints
 
-1. **No bones** — kanim format does not support skeletal animation; use sprite-based animation only
-2. **No non-linear tweens** — only linear interpolation between keyframes
-3. **Never resize sprites** — do not resize or move sprite contents within their bounding box
-4. **33ms frame duration** — set frame duration to 33ms with snapping enabled in Spriter
-5. **Always include anim.bytes** — even static graphics (like building artwork) need an anim.bytes file
+1. **No bones** - kanim format does not support skeletal animation; use sprite-based animation only
+2. **No non-linear tweens** - only linear interpolation between keyframes
+3. **Never resize sprites** - do not resize or move sprite contents within their bounding box
+4. **33ms frame duration** - set frame duration to 33ms with snapping enabled in Spriter
+5. **Always include anim.bytes** - even static graphics (like building artwork) need an anim.bytes file
 
 ### Mod Animation Folder Structure
 
@@ -184,7 +184,7 @@ Place animation files in your mod's anim folder:
 
 ### Animation Tips
 
-- Use existing game kanims as reference — extract them with kanimal-SE first
+- Use existing game kanims as reference - extract them with kanimal-SE first
 - Symbol names in the build file must match what the game code expects
 - Banks define animation sequences (e.g., "idle", "working", "off")
 - Each bank can have multiple frames with different symbol visibility
